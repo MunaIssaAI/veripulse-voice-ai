@@ -1,28 +1,32 @@
-# VeriPulse AI — Autonomous Real-Time Voice Anti-Fraud & DTMF Guard
+# VeriPulse AI — Autonomous Real-Time Voice Anti-Fraud, Coercion Detection & Ghost-Shield SOC
 
-Built for the Twilio Voice AI Hackathon (Track 1: The Voice AI Agent)
+Built for the **Twilio Voice AI Hackathon (Track 1: The Voice AI Agent)**.
 
-VeriPulse AI transforms live banking phone calls into an autonomous Security Operations Center (SOC). Instead of blindly following voice commands, it evaluates caller intent and social engineering risk in real time, verifies identity silently through phone keypad (DTMF) challenges to prevent surrounding eavesdropping, freezes fraudulent requests mid-call, dispatches cryptographic SMS receipts, and updates a live web command dashboard.
+VeriPulse AI turns live phone calls into an autonomous Security Operations Center (SOC). Using Twilio ConversationRelay, Gemini 2.5 Flash, Multi-Modal DTMF, SQLite, and SHA-256 forensic chain-of-custody, it detects fraud, social engineering, and coercion in real time and protects victims silently.
 
-## Live Architecture & Key Innovations
-1. Real-Time Threat & Coercion Scoring (0-100): Uses Twilio ConversationRelay (WebSockets) and Google Gemini 2.5 Flash to analyze urgency, duress, and social engineering indicators during live speech.
-2. Silent Multi-Modal DTMF Keypad Challenge: Generates a cryptographic 4-digit session PIN and captures keypad digits (dtmf WebSocket events) silently so attackers nearby cannot overhear spoken codes.
-3. Autonomous Account Freeze & SMS Receipts: Uses Gemini Function Calling (execute_security_action) to log forensic decisions in SQLite, freeze suspicious actions mid-call, send instant SMS alerts via Twilio Programmable Messaging, and stream updates to /soc-dashboard.
-4. Enterprise-Grade Security: Enforces X-Twilio-Signature cryptographic validation, rate limiting (SlowAPI), input sanitization, XSS escaping, and prompt-injection isolation.
+## Ghost-Shield Covert Decoy Protocol
+Traditional anti-fraud systems hang up or announce a block—which can endanger a coerced victim or tip off an attacker.
+- **Silent Duress PIN (`9999` / any `9xxx`)**: Victim enters a covert duress code on the keypad.
+- **Fake Compliance & Attacker Stalling**: AI calmly pretends the transfer is approved/processing and asks bureaucratic verification questions to stall the attacker (live stalling timer on SOC).
+- **Covert Freeze Backchannel**: Transaction is frozen silently, SHA-256 forensic hash is generated, and discreet SOS SMS is dispatched.
+- **US Scam Archetype Classification**: Grandparent/Hostage Coercion, Bank/Authority Impersonation, IRS/Government Threat, Gift Card/Tech Support Scam, Legitimate Transaction.
+- **Deterministic Server Guardrail**: `APPROVE` is impossible without valid PIN and risk < 60, even under prompt injection.
+
+## Security & Compliance
+- `X-Twilio-Signature` cryptographic webhook validation
+- PIN removed from logs; DTMF & caller IDs masked in dashboard
+- WebSocket limits (connections, message size, max turns)
+- AI + recording disclosure at call start (US FCC/TCPA alignment)
+- XSS escaping and prompt-injection isolation
 
 ## Live Endpoints
-- Live SOC Command Center: https://veripulse-voice-ai.onrender.com/soc-dashboard
-- Twilio Voice Webhook: https://veripulse-voice-ai.onrender.com/incoming-call (HTTP POST)
-- Health Check: https://veripulse-voice-ai.onrender.com/health
+- **Live SOC Command Center:** https://veripulse-voice-ai-3.onrender.com/soc-dashboard
+- **Twilio Voice Webhook:** https://veripulse-voice-ai-3.onrender.com/incoming-call (HTTP POST)
+- **Health Check:** https://veripulse-voice-ai-3.onrender.com/health
+- **Demo Simulation:** POST https://veripulse-voice-ai-3.onrender.com/demo/simulate
 
-## Setup & Deployment
-1. Clone the repository and install dependencies:
-   pip install -r requirements.txt
-2. Configure environment variables:
-   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER, GEMINI_API_KEY, PUBLIC_URL
-3. Start the FastAPI server:
-   uvicorn main:app --host 0.0.0.0 --port 8000
-4. Point your Twilio Phone Number's "A call comes in" webhook to https://veripulse-voice-ai.onrender.com/incoming-call (HTTP POST).
+## Environment Variables
+`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `GEMINI_API_KEY`, `PUBLIC_URL`, optional `SECURITY_OFFICER_PHONE`
 
 ## License
-Licensed under the MIT License (LICENSE).
+MIT License

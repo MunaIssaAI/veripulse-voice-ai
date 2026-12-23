@@ -1,48 +1,101 @@
-# VeriPulse AI — Autonomous Real-Time Voice Anti-Fraud & DTMF Guard
+# 🛡️ VeriPulse AI — Autonomous Voice Anti-Fraud & Ghost-Shield SOC
 
-Built for the Twilio Voice AI Hackathon (Track 1: The Voice AI Agent)
+> **Built for the Twilio Voice AI Hackathon (Track 1: The Voice AI Agent)**  
+> *Zero-Trust Real-Time Voice Security Operations Center (SOC) powered by Twilio ConversationRelay, Multi-Modal DTMF Verification, and Covert Duress Decoy Stalling.*
 
-VeriPulse AI transforms live banking and enterprise phone calls into a trusted, autonomous Security Operations Center (SOC). Instead of blindly following voice commands or forcing callers to speak sensitive PINs aloud, it evaluates caller intent and social engineering risk in real time, verifies identity silently through phone keypad (DTMF) challenges, freezes fraudulent requests mid-call, dispatches cryptographic SMS receipts, and updates a live command dashboard.
+---
 
-## Why VeriPulse AI? Real-World Value & Beneficiaries
-- For Everyday Users & Customers: Protects personal savings against phone coercion and social engineering, while eliminating shoulder-surfing risks in public places by allowing silent keypad PIN entry instead of speaking codes aloud.
-- For Banks, Fintechs & Enterprises: Prevents high-value fraud losses before execution, automates thousands of simultaneous security checks at a fraction of call-center costs, and provides instant forensic audit trails.
-- Reliable & Effective 24/7: Engineered on a lightweight, event-driven FastAPI & WebSocket architecture that delivers sub-second voice responses, instant call interruption handling, and continuous around-the-clock availability without slowing down user devices.
+## 🚀 Overview
 
-## Safe on Devices & Zero-Trust Client Design
-- Zero Device Footprint: Callers need zero downloads, zero plugins, and zero elevated permissions—it works natively on any standard mobile phone or landline via standard voice and DTMF keypad tones.
-- Safe Web Command Center: The /soc-dashboard runs purely in standard web browsers using clean, sanitized HTML/JavaScript with zero invasive scripts, local file access, or tracking cookies.
+**VeriPulse AI** transforms live banking and enterprise phone calls into an autonomous, real-time **Voice Security Operations Center (SOC)**. Traditional voice authentication either blindly approves transactions when a victim is forced to speak under duress, or abruptly drops the call—alerting the scammer and endangering the victim.
 
-## Protecting the CIA Triad (Confidentiality, Integrity, Availability)
-VeriPulse AI is architected around the core pillars of cybersecurity to guarantee enterprise trust:
+**VeriPulse AI** bridges this gap by combining low-latency **Twilio ConversationRelay** voice intelligence with deterministic **DTMF keypad verification** and a covert **Ghost-Shield Duress Protocol (`9999`)**.
 
-1. Confidentiality (Protecting Secrets & Privacy):
-   - Silent DTMF Keypad Verification prevents acoustic eavesdropping in public spaces.
-   - Cryptographic session PINs are generated via Python's secrets module and purged from memory immediately after the call ends.
-   - All API tokens are isolated in encrypted environment variables, and caller phone numbers are masked (e.g., +123****890) on the live dashboard.
+---
 
-2. Integrity (Preventing Tampering & Spoofing):
-   - Strict X-Twilio-Signature cryptographic validation blocks spoofed webhooks with HTTP 403 Forbidden.
-   - Prompt Injection & Jailbreak isolation prevents attackers from tricking the AI into bypassing PIN checks.
-   - Input sanitization, HTML escaping (html.escape), and parameterized SQLite queries eliminate XSS and SQL Injection vulnerabilities.
+## ✨ Key Features & Capabilities
 
-3. Availability (Resilient & Responsive at All Times):
-   - Non-blocking asynchronous FastAPI and Twilio ConversationRelay WebSockets ensure smooth, uninterrupted conversations 24/7.
-   - Integrated SlowAPI rate limiting defends endpoints against DDoS flooding and resource exhaustion.
+* **🎙️ Real-Time Social Engineering & Coercion Detection:** Continuously analyzes live call intent via WebSockets (`wss://`) to detect urgency, psychological manipulation, and high-risk transfer requests.
+* **🔢 Multi-Modal DTMF Keypad Verification:** Prompts callers to enter a 4-digit security PIN silently via their phone keypad—eliminating acoustic eavesdropping and shoulder-surfing in public spaces.
+* **👻 Ghost-Shield Covert Duress Protocol (`9999`):** If a victim is under physical or psychological coercion and enters a covert duress PIN (e.g., `9999` or any PIN starting with `9`), **Ghost-Shield Mode** activates silently:
+  * **Instant Backend Freeze:** Funds are immediately locked and a priority alert is dispatched to the Security Officer via Twilio SMS.
+  * **Silent Decoy Stalling:** The AI seamlessly convinces the attacker that the transfer is processing normally, keeping them stalled on the line without ever tipping them off.
+  * **Deterministic Anti-Leak Guardrail (`safe_decoy_fallback`):** A Python transport-layer filter intercepts AI responses before TTS synthesis to guarantee words like *"frozen"* or *"blocked"* are never spoken during a duress event.
+* **🧾 Tamper-Evident Forensic SOC Dashboard:** Live web command center displaying real-time call telemetry, masked caller identities, transcripts, **SHA-256** cryptographic audit hashes, and a one-click **Demo Simulation** mode.
 
-## Live Endpoints
-- Live SOC Command Center: https://veripulse-voice-ai-3.onrender.com/soc-dashboard
-- Twilio Voice Webhook: https://veripulse-voice-ai-3.onrender.com/incoming-call (HTTP POST)
-- Health Check: https://veripulse-voice-ai-3.onrender.com/health
+---
 
-## Setup & Deployment
-1. Clone the repository and install dependencies:
-   pip install -r requirements.txt
-2. Configure environment variables:
-   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER, GEMINI_API_KEY, PUBLIC_URL
-3. Start the FastAPI server:
-   uvicorn main:app --host 0.0.0.0 --port 8000
-4. Point your Twilio Phone Number's "A call comes in" webhook to https://veripulse-voice-ai-3.onrender.com/incoming-call (HTTP POST).
+## 🏗️ System Architecture
 
-## License
-Licensed under the MIT License (LICENSE).
+```text
+[ Caller / Victim ] 
+       │  (Voice + DTMF Keypad Tones)
+       ▼
+[ Twilio Voice & ConversationRelay ] ──(HTTP POST)──► /incoming-call (TwiML + X-Twilio-Signature)
+       │
+       │  (Bidirectional WebSocket: wss://)
+       ▼
+[ FastAPI Security Engine ] ◄──► [ Google Gemini (Function Calling) ]
+       │                                    │
+       ├──► Normal PIN ──► Authorize Transaction
+       │
+       └──► Duress PIN (9999) ──► Activate Ghost-Shield Mode
+                                    ├──► Freeze Account in SQLite + SHA-256 Hash
+                                    ├──► Dispatch Twilio SMS to Security Officer
+                                    └──► AI Decoy Stalls Attacker Silently
+```
+
+---
+
+## 🔐 Protecting the CIA Triad (Enterprise Security Design)
+
+| Security Pillar | Implementation in VeriPulse AI |
+| :--- | :--- |
+| **Confidentiality** | • Silent DTMF keypad entry prevents spoken PIN interception.<br>• Cryptographic session PINs are purged from memory immediately after call termination.<br>• Caller phone numbers are masked (`+123******890`) on the live SOC dashboard. |
+| **Integrity** | • Strict `X-Twilio-Signature` validation rejects spoofed webhooks (`HTTP 403`).<br>• Every security incident is sealed with a **SHA-256** forensic audit hash.<br>• Parameterized SQLite queries, input sanitization, and HTML escaping prevent SQLi & XSS. |
+| **Availability** | • Non-blocking asynchronous **FastAPI** + **WebSockets** architecture.<br>• Integrated `SlowAPI` rate limiting protects endpoints against DDoS flooding. |
+
+---
+
+## 🌐 Live Endpoints
+
+* **Live SOC Command Center:** `https://onrender.com`
+* **Twilio Voice Webhook (`HTTP POST`):** `https://onrender.com`
+* **System Health Check:** `https://onrender.com`
+
+---
+
+## ⚙️ Quick Setup & Deployment
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Configure Environment Variables
+Create a `.env` file in the root directory:
+```env
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=+1234567890
+SECURITY_OFFICER_PHONE=+1987654321
+GEMINI_API_KEY=your_google_gemini_api_key
+PUBLIC_URL=https://onrender.com
+```
+
+### 3. Run the FastAPI Server
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+### 4. Connect Twilio Webhook
+In your **Twilio Console**, configure your phone number's **"A call comes in"** webhook (`HTTP POST`) to:
+```text
+https://onrender.com
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.

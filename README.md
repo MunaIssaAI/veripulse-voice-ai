@@ -2,7 +2,6 @@
 
 > **Built for the Twilio Voice AI Hackathon (Track 1: The Voice AI Agent)**  
 > *Zero-Trust Real-Time Voice Security Operations Center (SOC) powered by Twilio ConversationRelay, Multi-Modal DTMF Verification, and Covert Duress Decoy Stalling.*
-
 ---
 
 ## 🚀 Overview
@@ -10,7 +9,6 @@
 **VeriPulse AI** transforms live banking and enterprise phone calls into an autonomous, real-time **Voice Security Operations Center (SOC)**. Traditional voice authentication either blindly approves transactions when a victim is forced to speak under duress, or abruptly drops the call—alerting the scammer and endangering the victim.
 
 **VeriPulse AI** bridges this gap by combining low-latency **Twilio ConversationRelay** voice intelligence with deterministic **DTMF keypad verification** and a covert **Ghost-Shield Duress Protocol (`9999`)**.
-
 ---
 
 ## ✨ Key Features & Capabilities
@@ -43,7 +41,6 @@
                                     ├──► Dispatch Twilio SMS to Security Officer
                                     └──► AI Decoy Stalls Attacker Silently
 ```
-
 ---
 
 ## 🔐 Protecting the CIA Triad (Enterprise Security Design)
@@ -56,10 +53,10 @@
 ---
 
 ## 🌐 Live Endpoints
-
-* **Live SOC Command Center:** <code>https://veripulse-voice-ai-3&#46;onrender&#46;com/soc-dashboard</code>
-* **Twilio Voice Webhook (`HTTP POST`):** <code>https://veripulse-voice-ai-3&#46;onrender&#46;com/incoming-call</code>
-* **System Health Check:** <code>https://veripulse-voice-ai-3&#46;onrender&#46;com/health</code>
+veripulse-voice-ai-3.onrender.com
+* **Live SOC Command Center:** `https://DOMAIN/soc-dashboard`
+* **Twilio Voice Webhook (`HTTP POST`):** `https://DOMAIN/incoming-call`
+* **System Health Check:** `https://DOMAIN/health`
 
 ---
 
@@ -72,12 +69,14 @@ pip install -r requirements.txt
 
 ### 2. Configure Environment Variables
 Create a `.env` file in the root directory:
-<pre><code>TWILIO_ACCOUNT_SID=your_twilio_account_sid
+```env
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
 TWILIO_AUTH_TOKEN=your_twilio_auth_token
 TWILIO_PHONE_NUMBER=+1234567890
 SECURITY_OFFICER_PHONE=+1987654321
 GEMINI_API_KEY=your_google_gemini_api_key
-PUBLIC_URL=https://veripulse-voice-ai-3&#46;onrender&#46;com</code></pre>
+PUBLIC_URL=https://DOMAIN
+```
 ### 3. Run the FastAPI Server
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8000
@@ -85,8 +84,9 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 ### 4. Connect Twilio Webhook
 In your **Twilio Console**, configure your phone number's **"A call comes in"** webhook (`HTTP POST`) to:
-<pre><code>https://veripulse-voice-ai-3&#46;onrender&#46;com/incoming-call</code></pre>
-
+```text
+https://DOMAIN/incoming-call
+```
 ---
 
 ## 📄 License

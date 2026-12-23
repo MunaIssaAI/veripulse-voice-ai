@@ -98,3 +98,45 @@ https://veripulse-voice-ai-3. https://onrender.com
 ## 📄 License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+## 🌐 Live Endpoints
+
+* **Live SOC Command Center:** `https://veripulse-voice-ai-3[dot]onrender[dot]com/soc-dashboard`
+* **Twilio Voice Webhook (`HTTP POST`):** `https://veripulse-voice-ai-3[dot]onrender[dot]com/incoming-call`
+* **System Health Check:** `https://veripulse-voice-ai-3[dot]onrender[dot]com/health`
+
+---
+
+## ⚙️ Quick Setup & Deployment
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Configure Environment Variables
+Create a `.env` file in the root directory:
+```env
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=+1234567890
+SECURITY_OFFICER_PHONE=+1987654321
+GEMINI_API_KEY=your_google_gemini_api_key
+PUBLIC_URL=https://veripulse-voice-ai-3[dot]onrender[dot]com
+```
+
+### 3. Run the FastAPI Server
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+### 4. Connect Twilio Webhook
+In your **Twilio Console**, configure your phone number's **"A call comes in"** webhook (`HTTP POST`) to:
+```text
+https://veripulse-voice-ai-3[dot]onrender[dot]com/incoming-call
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.

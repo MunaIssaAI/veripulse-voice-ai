@@ -53,10 +53,13 @@
 ---
 
 ## 🌐 Live Endpoints
-veripulse-voice-ai-3.onrender.com
-* **Live SOC Command Center:** `https://DOMAIN/soc-dashboard`
-* **Twilio Voice Webhook (`HTTP POST`):** `https://DOMAIN/incoming-call`
-* **System Health Check:** `https://DOMAIN/health`
+
+* **Live SOC Command Center:** `https://veripulse-voice-ai-3.onrender.com
+/soc-dashboard`
+* **Twilio Voice Webhook (`HTTP POST`):** `https://veripulse-voice-ai-3.onrender.com
+/incoming-call`
+* **System Health Check:** `https://veripulse-voice-ai-3.onrender.com
+/health`
 
 ---
 

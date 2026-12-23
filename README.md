@@ -22,7 +22,6 @@
   * **Silent Decoy Stalling:** The AI seamlessly convinces the attacker that the transfer is processing normally, keeping them stalled on the line without ever tipping them off.
   * **Deterministic Anti-Leak Guardrail (`safe_decoy_fallback`):** A Python transport-layer filter intercepts AI responses before TTS synthesis to guarantee words like *"frozen"* or *"blocked"* are never spoken during a duress event.
 * **🧾 Tamper-Evident Forensic SOC Dashboard:** Live web command center displaying real-time call telemetry, masked caller identities, transcripts, **SHA-256** cryptographic audit hashes, and a one-click **Demo Simulation** mode.
-
 ---
 
 ## 🏗️ System Architecture
@@ -54,14 +53,13 @@
 | **Confidentiality** | • Silent DTMF keypad entry prevents spoken PIN interception.<br>• Cryptographic session PINs are purged from memory immediately after call termination.<br>• Caller phone numbers are masked (`+123******890`) on the live SOC dashboard. |
 | **Integrity** | • Strict `X-Twilio-Signature` validation rejects spoofed webhooks (`HTTP 403`).<br>• Every security incident is sealed with a **SHA-256** forensic audit hash.<br>• Parameterized SQLite queries, input sanitization, and HTML escaping prevent SQLi & XSS. |
 | **Availability** | • Non-blocking asynchronous **FastAPI** + **WebSockets** architecture.<br>• Integrated `SlowAPI` rate limiting protects endpoints against DDoS flooding. |
-
 ---
 
 ## 🌐 Live Endpoints
 
-* **Live SOC Command Center:** `https://onrender.com`
-* **Twilio Voice Webhook (`HTTP POST`):** `https://onrender.com`
-* **System Health Check:** `https://onrender.com`
+* **Live SOC Command Center:** <code>https://veripulse-voice-ai-3&#46;onrender&#46;com/soc-dashboard</code>
+* **Twilio Voice Webhook (`HTTP POST`):** <code>https://veripulse-voice-ai-3&#46;onrender&#46;com/incoming-call</code>
+* **System Health Check:** <code>https://veripulse-voice-ai-3&#46;onrender&#46;com/health</code>
 
 ---
 
@@ -74,15 +72,12 @@ pip install -r requirements.txt
 
 ### 2. Configure Environment Variables
 Create a `.env` file in the root directory:
-```env
-TWILIO_ACCOUNT_SID=your_twilio_account_sid
+<pre><code>TWILIO_ACCOUNT_SID=your_twilio_account_sid
 TWILIO_AUTH_TOKEN=your_twilio_auth_token
 TWILIO_PHONE_NUMBER=+1234567890
 SECURITY_OFFICER_PHONE=+1987654321
 GEMINI_API_KEY=your_google_gemini_api_key
-PUBLIC_URL=https://onrender.com
-```
-
+PUBLIC_URL=https://veripulse-voice-ai-3&#46;onrender&#46;com</code></pre>
 ### 3. Run the FastAPI Server
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8000
@@ -90,9 +85,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 ### 4. Connect Twilio Webhook
 In your **Twilio Console**, configure your phone number's **"A call comes in"** webhook (`HTTP POST`) to:
-```text
-https://onrender.com
-```
+<pre><code>https://veripulse-voice-ai-3&#46;onrender&#46;com/incoming-call</code></pre>
 
 ---
 

@@ -10,6 +10,7 @@
 **VeriPulse AI** transforms live banking and enterprise phone calls into an autonomous, real-time **Voice Security Operations Center (SOC)**. Traditional voice authentication either blindly approves transactions when a victim is forced to speak under duress, or abruptly drops the call—alerting the scammer and endangering the victim.
 
 **VeriPulse AI** bridges this gap by combining low-latency **Twilio ConversationRelay** voice intelligence with deterministic **DTMF keypad verification** and a covert **Ghost-Shield Duress Protocol (`9999`)**.
+
 ---
 
 ## ✨ Key Features & Capabilities
@@ -43,6 +44,7 @@
                                     ├──► Dispatch Twilio SMS to Security Officer
                                     └──► AI Decoy Stalls Attacker Silently
 ```
+
 ---
 
 ## 🔐 Protecting the CIA Triad (Enterprise Security Design)
@@ -57,9 +59,10 @@
 
 ## 🌐 Live Endpoints
 
-* **Live SOC Command Center:** `https://veripulse-voice-ai-3.onrender.com/soc-dashboard`
+* **Live SOC Command Center:** `https://onrender.com`
 * **Twilio Voice Webhook (`HTTP POST`):** `https://onrender.com`
 * **System Health Check:** `https://onrender.com`
+
 ---
 
 ## ⚙️ Quick Setup & Deployment
@@ -77,7 +80,7 @@ TWILIO_AUTH_TOKEN=your_twilio_auth_token
 TWILIO_PHONE_NUMBER=+1234567890
 SECURITY_OFFICER_PHONE=+1987654321
 GEMINI_API_KEY=your_google_gemini_api_key
-PUBLIC_URL=https://veripulse-voice-ai-3.onrender.com
+PUBLIC_URL=https://onrender.com
 ```
 
 ### 3. Run the FastAPI Server

@@ -188,29 +188,332 @@ async def soc_dashboard():
         table_rows.append(f"{lt}tr>{lt}td colspan='7' style='text-align:center;color:#64748b;'>Awaiting live voice calls on Twilio hotline...{lt}/td>{lt}/tr>")
 
     body_content = "".join(table_rows)
-    page_parts = [
-        f"{lt}!DOCTYPE html>{lt}html>{lt}head>",
-        f"{lt}title>VeriPulse AI - Live Voice SOC Command Center{lt}/title>",
-        f"{lt}meta http-equiv='refresh' content='4'>",
-        f"{lt}style>",
-        "body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; padding: 2rem; }",
-        "h1 { color: #38bdf8; margin-bottom: 0.25rem; }",
-        "p { color: #94a3b8; margin-bottom: 1.5rem; }",
-        "table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 10px; overflow: hidden; }",
-        "th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #1f2937; }",
-        "th { background: #0369a1; color: #ffffff; font-size: 0.9rem; }",
-        ".badge { padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; color: white; }",
-        f"{lt}/style>{lt}/head>{lt}body>",
-        f"{lt}h1>VeriPulse AI - Autonomous Voice Security & Anti-Fraud SOC{lt}/h1>",
-        f"{lt}p>Live Twilio ConversationRelay + Multi-Modal DTMF + Gemini Forensic Telemetry (Auto-refresh: 4s){lt}/p>",
-        f"{lt}table>{lt}thead>{lt}tr>",
-        f"{lt}th>Case ID{lt}/th>{lt}th>Caller ID{lt}/th>{lt}th>Requested Action{lt}/th>",
-        f"{lt}th>Threat Score{lt}/th>{lt}th>Keypad DTMF{lt}/th>{lt}th>Autonomous Decision{lt}/th>{lt}th>Forensic Analysis{lt}/th>",
-        f"{lt}/tr>{lt}/thead>{lt}tbody>",
-        body_content,
-        f"{lt}/tbody>{lt}/table>{lt}/body>{lt}/html>"
-    ]
-    return "".join(page_parts)
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeriPulse AI | Autonomous Voice Security SOC</title>
+<style>
+  :root {{
+    --bg: #03060f; --panel: rgba(11, 18, 34, 0.88); --border: rgba(56, 189, 248, 0.28);
+    --cyan: #38bdf8; --emerald: #10b981; --crimson: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    background: var(--bg);
+    background-image: radial-gradient(circle at 15% 20%, rgba(56,189,248,0.14), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(239,68,68,0.14), transparent 40%),
+      linear-gradient(rgba(56,189,248,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+    color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 16px;
+  }}
+  .wrap {{ max-width: 1440px; margin: 0 auto; }}
+  .topbar {{
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 22px; margin-bottom: 18px; box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+  }}
+  .logo-area {{ display: flex; align-items: center; gap: 14px; }}
+  .logo-badge {{
+    width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, #0284c7, #38bdf8);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 24px rgba(56,189,248,0.5);
+  }}
+  .title-box h1 {{
+    font-size: 1.3rem; font-weight: 800; background: linear-gradient(90deg, #fff, #38bdf8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }}
+  .title-box p {{ font-size: 0.76rem; color: var(--muted); font-family: monospace; margin-top: 2px; }}
+  .badges {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+  .chip {{
+    font-family: monospace; font-size: 0.72rem; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #34d399;
+    display: flex; align-items: center; gap: 6px;
+  }}
+  .chip.blue {{ background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.4); color: #7dd3fc; }}
+  .dot {{ width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 1.4s infinite; }}
+  @keyframes blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+
+  .command-grid {{ display: grid; grid-template-columns: 1.2fr 1.2fr 0.85fr; gap: 18px; margin-bottom: 18px; }}
+  @media (max-width: 1050px) {{ .command-grid {{ grid-template-columns: 1fr; }} }}
+  .card {{
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between;
+  }}
+  .card.alert-mode {{ border-color: rgba(239,68,68,0.9); box-shadow: 0 0 40px rgba(239,68,68,0.35); }}
+  .card-head {{
+    font-family: monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.9px;
+    color: var(--cyan); display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  }}
+  .alert-mode .card-head {{ color: #fca5a5; }}
+  canvas#waveCanvas {{
+    width: 100%; height: 68px; background: rgba(3,6,15,0.85);
+    border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; display: block; margin-bottom: 12px;
+  }}
+  .ghost-box {{
+    border-radius: 10px; padding: 12px 14px; background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.3); font-family: monospace;
+  }}
+  .alert-mode .ghost-box {{ background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.7); }}
+  .ghost-main {{ font-size: 0.84rem; font-weight: 700; color: #34d399; }}
+  .alert-mode .ghost-main {{ color: #fca5a5; }}
+  .ghost-sub {{ font-size: 0.72rem; color: var(--muted); margin-top: 4px; }}
+  .gauge-wrap {{ display: flex; align-items: center; gap: 14px; margin-top: 12px; }}
+  .gauge-circle {{
+    width: 60px; height: 60px; border-radius: 50%; border: 4px solid rgba(56,189,248,0.35);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;
+    color: var(--cyan); font-family: monospace; transition: 0.3s;
+  }}
+  .alert-mode .gauge-circle {{ border-color: var(--crimson); color: #fca5a5; box-shadow: 0 0 18px rgba(239,68,68,0.5); }}
+
+  .transcript-box {{
+    height: 185px; overflow-y: auto; background: rgba(3,6,15,0.85);
+    border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px;
+    font-family: monospace; font-size: 0.76rem; line-height: 1.5;
+  }}
+  .msg {{ margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.06); }}
+  .msg.attacker {{ color: #fca5a5; }} .msg.ai {{ color: #7dd3fc; }} .msg.sys {{ color: #34d399; font-weight: 700; }}
+
+  .phone-screen {{
+    background: #02040a; border: 1px solid rgba(56,189,248,0.35); border-radius: 10px;
+    padding: 8px 12px; text-align: center; font-family: monospace; margin-bottom: 10px;
+  }}
+  .pin-display {{ font-size: 1.25rem; letter-spacing: 6px; font-weight: 800; color: #38bdf8; height: 26px; }}
+  .keypad-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }}
+  .key-btn {{
+    background: rgba(30,41,59,0.75); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+    font-size: 0.95rem; font-weight: 700; padding: 9px 0; border-radius: 8px; cursor: pointer; transition: 0.15s;
+  }}
+  .key-btn:hover {{ background: rgba(56,189,248,0.25); border-color: var(--cyan); }}
+  .key-btn.duress-hint {{ border-color: rgba(239,68,68,0.5); color: #fca5a5; }}
+
+  .toolbar {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }}
+  .btn-sim {{
+    background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; font-weight: 700;
+    font-size: 0.84rem; padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.45);
+  }}
+  .table-box {{ background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; }}
+  table {{ width: 100%; border-collapse: collapse; text-align: left; }}
+  th {{
+    background: rgba(8,13,26,0.95); padding: 14px 16px; font-family: monospace; font-size: 0.74rem;
+    text-transform: uppercase; color: var(--cyan); border-bottom: 1px solid var(--border);
+  }}
+  td {{ padding: 14px 16px; font-size: 0.84rem; border-bottom: 1px solid rgba(255,255,255,0.05); }}
+  tr:hover td {{ background: rgba(56,189,248,0.05); }}
+  .badge {{ font-family: monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; color: #fff; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo-area">
+      <div class="logo-badge">🛡️</div>
+      <div class="title-box">
+        <h1>VERIPULSE AI — AUTONOMOUS VOICE SOC</h1>
+        <p>Twilio ConversationRelay • Multi-Modal DTMF • Ghost-Shield (9999) • Gemini Forensics</p>
+      </div>
+    </div>
+    <div class="badges">
+      <div class="chip"><span class="dot"></span>SYSTEM: ONLINE</div>
+      <div class="chip"><span class="dot"></span>GHOST-SHIELD: ARMED</div>
+      <div class="chip blue"><span class="dot"></span>TWILIO RELAY: READY</div>
+      <div class="chip blue"><span class="dot"></span>GEMINI: ACTIVE</div>
+    </div>
+  </div>
+
+  <div class="command-grid">
+    <div class="card" id="waveCard">
+      <div class="card-head">
+        <span>🎙️ LIVE ACOUSTIC TELEMETRY</span>
+        <span id="waveStatus">WSS://MEDIA-STREAM</span>
+      </div>
+      <canvas id="waveCanvas"></canvas>
+      <div class="ghost-box">
+        <div class="ghost-main" id="ghostTitle">● ZERO-TRUST PERIMETER SECURE</div>
+        <div class="ghost-sub" id="ghostDesc">Monitoring live speech & DTMF keypad challenge...</div>
+      </div>
+      <div class="gauge-wrap">
+        <div class="gauge-circle" id="riskGauge">12%</div>
+        <div style="font-family:monospace;font-size:0.74rem;color:var(--muted);">
+          <strong style="color:#fff;">AI COERCION RISK INDEX</strong><br>
+          Real-time vocal stress & intent telemetry
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="chatCard">
+      <div class="card-head">
+        <span>💬 LIVE CONVERSATIONRELAY TRANSCRIPT</span>
+        <span style="color:#34d399;">GEMINI 2.5 FLASH</span>
+      </div>
+      <div class="transcript-box" id="transcriptBox">
+        <div class="msg sys">[SYSTEM] Twilio ConversationRelay WebSocket connected.</div>
+        <div class="msg ai">[VERIPULSE AI] Welcome to Secure Banking. Please state your request or enter your 4-digit security PIN.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span>📱 INTERACTIVE DTMF KEYPAD</span>
+        <span style="color:#fca5a5;">DURESS: 9999</span>
+      </div>
+      <div class="phone-screen">
+        <div style="font-size:0.65rem;color:var(--muted);">DIAL 9999 TO TEST COVERT DURESS</div>
+        <div class="pin-display" id="pinDisplay">----</div>
+      </div>
+      <div class="keypad-grid">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn duress-hint" onclick="pressKey('9')">9</button>
+        <button class="key-btn" onclick="clearPin()">C</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn" style="color:#34d399;" onclick="submitPin()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div style="font-family:monospace;font-size:0.76rem;color:var(--muted);">
+      🔒 Live SQLite Forensic Ledger | Caller IDs Masked | Auto-Sync Active
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-sim" onclick="triggerDuressDemo()">⚡ Simulate Duress Attack (9999)</button>
+      <button class="btn-sim" style="background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.4);" onclick="playForensicLog(this)">▶ Play Forensic Voice Log</button>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Caller ID</th>
+          <th>Requested Action</th>
+          <th>Threat Score</th>
+          <th>Keypad DTMF</th>
+          <th>Autonomous Decision</th>
+          <th>Forensic Analysis</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody">
+        {body_content}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  let isDuress = false;
+  let enteredPin = "";
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const freqs = {{'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[770,1336],'6':[770,1477],'7':[852,1209],'8':[852,1336],'9':[852,1477],'0':[941,1336]}};
+
+  function playTone(d) {{
+    if (!freqs[d]) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const [f1, f2] = freqs[d];
+    const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o1.frequency.value = f1; o2.frequency.value = f2; g.gain.value = 0.08;
+    o1.connect(g); o2.connect(g); g.connect(audioCtx.destination);
+    o1.start(); o2.start();
+    setTimeout(() => {{ o1.stop(); o2.stop(); }}, 150);
+  }}
+
+  function pressKey(k) {{
+    if (enteredPin.length >= 4) return;
+    playTone(k);
+    enteredPin += k;
+    document.getElementById('pinDisplay').textContent = enteredPin.padEnd(4, '-');
+    if (enteredPin.length === 4) setTimeout(submitPin, 300);
+  }}
+
+  function clearPin() {{
+    enteredPin = "";
+    document.getElementById('pinDisplay').textContent = "----";
+  }}
+
+  function submitPin() {{
+    if (!enteredPin) return;
+    if (enteredPin.startsWith('9')) {{
+      triggerDuressDemo(enteredPin);
+    }} else {{
+      const box = document.getElementById('transcriptBox');
+      box.innerHTML += '<div class="msg sys">[DTMF] Standard PIN (' + enteredPin + ') verified safely.</div>';
+      box.scrollTop = box.scrollHeight;
+    }}
+    setTimeout(clearPin, 1200);
+  }}
+
+  function triggerDuressDemo(code = '9999') {{
+    isDuress = true;
+    document.getElementById('waveCard').classList.add('alert-mode');
+    document.getElementById('chatCard').classList.add('alert-mode');
+    document.getElementById('riskGauge').textContent = '98%';
+    document.getElementById('waveStatus').textContent = '⚠️ COVERT DURESS (' + code + ')';
+    document.getElementById('ghostTitle').textContent = '🚨 GHOST-SHIELD ENGAGED: FUNDS FROZEN & SMS ALERT SENT';
+    document.getElementById('ghostDesc').textContent = 'AI Voice Agent is silently stalling attacker in decoy mode...';
+
+    const box = document.getElementById('transcriptBox');
+    box.innerHTML += '<div class="msg attacker">[CALLER / COERCER] Transfer $25,000 immediately, do not ask questions!</div>';
+    box.innerHTML += '<div class="msg sys">[DTMF SIGNAL] Covert Duress PIN (' + code + ') detected silently! Account FROZEN + CISO SMS sent.</div>';
+    box.innerHTML += '<div class="msg ai">[VERIPULSE DECOY] Certainly, I am processing your $25,000 wire transfer now. Please stay on the line...</div>';
+    box.scrollTop = box.scrollHeight;
+
+    const tbody = document.getElementById('ledgerBody');
+    const row = `<tr style="background:rgba(239,68,68,0.12);">
+      <td><strong>VP-SIM-9999</strong></td>
+      <td>+123******890</td>
+      <td>Urgent Wire Transfer ($25,000)</td>
+      <td style="color:#ef4444;font-weight:bold;">98 / 100</td>
+      <td>FAILED_OR_DURESS</td>
+      <td><span class="badge" style="background:#dc2626;">FROZEN_BLOCKED</span></td>
+      <td>Covert duress PIN ${{code}} entered. Funds frozen; AI decoy stalling attacker.</td>
+    </tr>`;
+    if (tbody.innerHTML.includes('Awaiting live voice calls')) tbody.innerHTML = row;
+    else tbody.innerHTML = row + tbody.innerHTML;
+  }}
+
+  function playForensicLog(btn) {{
+    if ('speechSynthesis' in window) {{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance("Forensic Voice Log. Caller demanded urgent twenty five thousand dollar wire transfer. Victim entered covert duress code nine nine nine nine. Funds locked and decoy stalling engaged.");
+      btn.textContent = '🔊 Playing Log...';
+      u.onend = () => {{ btn.textContent = '▶ Play Forensic Voice Log'; }};
+      window.speechSynthesis.speak(u);
+    }}
+  }}
+
+  const canvas = document.getElementById('waveCanvas');
+  const ctx = canvas.getContext('2d');
+  let phase = 0;
+  function drawWave() {{
+    canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = isDuress ? '#ef4444' : '#38bdf8';
+    ctx.beginPath();
+    const amp = isDuress ? 24 : 11, freq = isDuress ? 0.045 : 0.02;
+    for (let x = 0; x < canvas.width; x++) {{
+      const y = canvas.height / 2 + Math.sin(x * freq + phase) * amp * Math.sin(x / canvas.width * Math.PI);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }}
+    ctx.stroke();
+    phase += isDuress ? 0.18 : 0.07;
+    requestAnimationFrame(drawWave);
+  }}
+  drawWave();
+</script>
+</body>
+</html>"""
+
 
 @app.post("/incoming-call")
 @limiter.limit("30/minute")

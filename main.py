@@ -188,7 +188,7 @@ async def soc_dashboard():
         table_rows.append(f"{lt}tr>{lt}td colspan='7' style='text-align:center;color:#64748b;'>Awaiting live voice calls on Twilio hotline...{lt}/td>{lt}/tr>")
 
     body_content = "".join(table_rows)
-        return f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
